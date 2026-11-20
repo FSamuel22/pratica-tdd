@@ -1,88 +1,86 @@
 # Prática de TDD — TypeScript + Vitest
 
-**Aluno:** [INFORME SEU NOME COMPLETO]  
+**Aluno:** Raphael Fernandes (confirme ou edite seu nome completo antes de entregar)  
 **Disciplina:** [INFORME A DISCIPLINA]
 
-Projeto com três funcionalidades desenvolvidas com testes automatizados usando TypeScript e Vitest.
+Este repositório reúne os três desafios da atividade, implementados em TypeScript e testados com Vitest.
 
 ## Requisitos
 
 - Node.js 20 ou superior
-- npm
+- npm (instalado junto com o Node.js)
+- Git (para publicar o projeto)
 
-## Instalação
+## Instalar e executar
+
+Abra um terminal nesta pasta e execute:
 
 ```bash
 npm install
-```
-
-## Executar os testes
-
-```bash
 npm test
 ```
 
-Para executar os testes em modo de observação:
+Para manter os testes em execução enquanto o código é alterado:
 
 ```bash
 npm run test:watch
 ```
 
-## Organização
+## Estrutura
 
 ```text
-src/
-  calculadora.ts
-  descontos.ts
-  frete.ts
-tests/
-  calculadora.test.ts
-  descontos.test.ts
-  frete.test.ts
-package.json
-package-lock.json
-tsconfig.json
-vitest.config.ts
-README.md
+pratica-tdd/
+├── .github/workflows/tests.yml
+├── src/
+│   ├── calculadora.ts
+│   ├── descontos.ts
+│   └── frete.ts
+├── tests/
+│   ├── calculadora.test.ts
+│   ├── descontos.test.ts
+│   └── frete.test.ts
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── vitest.config.ts
 ```
 
-## Regras implementadas
+## Funcionalidades
 
-1. **Calculadora:** soma, subtração, multiplicação e divisão. Divisão por zero lança `Error` com a mensagem `Divisão por zero`.
-2. **Descontos:** abaixo de R$ 100 não há desconto; de R$ 100 até menos de R$ 200 há 10%; a partir de R$ 200 há 20%. O valor final é arredondado para duas casas decimais.
-3. **Frete:** abaixo de R$ 100 custa R$ 20; de R$ 100 até menos de R$ 200 custa R$ 10; a partir de R$ 200 é gratuito.
+1. **Calculadora:** soma, subtração, multiplicação e divisão. Divisão por zero lança um erro com a mensagem `Divisão por zero`.
+2. **Descontos:** compras abaixo de R$ 100 não recebem desconto; de R$ 100 até menos de R$ 200 recebem 10%; a partir de R$ 200 recebem 20%. O resultado é arredondado para duas casas decimais.
+3. **Frete:** compras abaixo de R$ 100 pagam R$ 20; de R$ 100 até menos de R$ 200 pagam R$ 10; a partir de R$ 200 têm frete gratuito.
 
-As funções de desconto e frete rejeitam valores negativos, conforme a condição de entrada não negativa definida no enunciado.
+As funções que recebem valores de compra rejeitam números negativos.
 
-## Evidências do ciclo TDD
+## Histórico do TDD
 
-O histórico Git deve registrar, para cada funcionalidade, primeiro os testes (Red), depois a implementação (Green) e, quando pertinente, uma refatoração sem alteração do comportamento (Refactor). Uma sequência sugerida de mensagens de commit:
+O histórico Git deste projeto registra os testes antes das respectivas implementações, em commits separados:
 
-```text
-TDD 01 - Red: adiciona testes da calculadora
-TDD 01 - Green: implementa operações da calculadora
-TDD 01 - Refactor: organiza validação da divisão
-TDD 02 - Red: adiciona testes do sistema de descontos
-TDD 02 - Green: implementa cálculo de descontos
-TDD 02 - Refactor: simplifica seleção do percentual
-TDD 03 - Red: adiciona testes do cálculo de frete
-TDD 03 - Green: implementa cálculo do frete
-TDD 03 - Refactor: simplifica regras de frete
-```
+- TDD 01 — Red: testes da calculadora; Green: implementação.
+- TDD 02 — Red: testes dos descontos; Green: implementação.
+- TDD 03 — Red: testes do frete; Green: implementação.
 
-> Para demonstrar o ciclo de forma fiel, execute `npm test` após adicionar os testes e antes de implementar cada funcionalidade, registrando a falha observada. Depois implemente até os testes passarem. Refatorações devem preservar os testes verdes; não é necessário inventar uma refatoração quando não houver melhoria útil.
+Os commits Red representam a etapa em que os testes foram adicionados antes do código correspondente. Para demonstrar a execução observada de cada etapa, consulte os commits e, se solicitado pelo professor, execute os testes em cada revisão do histórico. Não foi criado commit de Refactor artificial: refatore somente quando houver uma melhoria real, preservando os testes.
 
-## Publicação no GitHub
+## Integração contínua
 
-Crie um repositório público ou conceda acesso ao professor. Na pasta do projeto, execute:
+O GitHub Actions está configurado em `.github/workflows/tests.yml`. Após publicar o repositório, o GitHub instalará as dependências e executará `npm test` a cada envio de código (push) e pull request. O resultado aparecerá na aba **Actions**.
+
+## Publicar no GitHub
+
+1. Entre em https://github.com/new e crie um repositório chamado `pratica-tdd-typescript-vitest`.
+2. Deixe o repositório vazio (não marque para criar README, licença ou `.gitignore`, pois estes arquivos já estão neste projeto).
+3. Abra o terminal dentro desta pasta e execute, substituindo `SEU-USUARIO` pelo seu usuário do GitHub:
 
 ```bash
-git init
-git add .
-git commit -m "Entrega: prática de TDD com TypeScript e Vitest"
-git branch -M main
 git remote add origin https://github.com/SEU-USUARIO/pratica-tdd-typescript-vitest.git
+git branch -M main
 git push -u origin main
 ```
 
-Substitua `SEU-USUARIO` pelo seu usuário do GitHub e envie ao professor o endereço do repositório. Não inclua `node_modules`.
+4. Abra a aba **Actions** no GitHub e confira a execução dos testes.
+5. Envie ao professor o endereço `https://github.com/SEU-USUARIO/pratica-tdd-typescript-vitest` e confirme que ele consegue acessar o repositório. Se for privado, adicione o professor como colaborador.
+
+**Importante:** não envie a pasta `node_modules`. Ela já está excluída pelo `.gitignore`.
